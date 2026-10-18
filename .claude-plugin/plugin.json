@@ -1,0 +1,7 @@
+{
+  "name": "barra-sessione",
+  "version": "0.1.0",
+  "description": "Riga di stato sopra la casella dei messaggi: cache, contesto, limiti, token e costo, con i pulsanti Handoff e Replay, e il comando /token.",
+  "author": { "name": "raffaele-scaglione" },
+  "types": "./types/index.d.ts"
+}

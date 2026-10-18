@@ -1,0 +1,5 @@
+{
+  "name": "barra-sessione",
+  "owner": { "name": "raffaele-scaglione" },
+  "plugins": [{ "name": "barra-sessione", "source": "./" }]
+}
