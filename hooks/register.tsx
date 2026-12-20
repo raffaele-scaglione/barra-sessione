@@ -12,6 +12,10 @@ import {
 } from './format'
 
 const PENDING = 'handoff'
+
+// La finestra intera del modello, senza decimali inutili: 1M, 200k.
+const fmtFinestra = (n: number): string =>
+  n % 1_000_000 === 0 ? `${n / 1_000_000}M` : n % 1000 === 0 ? `${n / 1000}k` : fmtTokens(n)
 const TICK_MS = 10_000
 
 const NO_TOTALS: Totals = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
@@ -193,7 +197,7 @@ export const register: Register = on => {
     const ctxText =
       s?.tokens === undefined
         ? 'Contesto —'
-        : `Contesto ${fmtTokens(s.tokens)} (${s.percent ?? 0}%)`
+        : `Contesto ${fmtTokens(s.tokens)} (${s.percent ?? 0}%${s.window ? ` di ${fmtFinestra(s.window)}` : ''})`
 
     const limits = (s?.limits ?? []).filter(l => l.kind === 'five_hour' || l.kind === 'seven_day')
     const limitsText =
